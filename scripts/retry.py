@@ -108,9 +108,9 @@ def retry():
             if state in ACTIVE:
                 job_id = job["id"]
             elif state in {"FAILED", "CANCELED"}:
-                summary(f"Attempt {attempt}: {state}. Retrying in 10 minutes.")
+                summary(f"Attempt {attempt}: {state}. Retrying in 12 minutes.")
                 job_id = None
-                delay = 600
+                delay = 720
             else:
                 raise SystemExit(f"Unexpected Oracle job state: {state}")
         except Throttled:
